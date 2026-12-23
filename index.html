@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
 <title>14-апта · ЖОО менеджменті</title>
 <style>
   :root {
@@ -266,7 +267,7 @@ const words = [
   { w: "ДЕРБЕСТІК", d: "ЖОО-ның өз мәселесін өзі шешу құқығы (автономия)." },
   { w: "КӨШБАСШЫ", d: "Ұжымды бұйрықпен емес, беделімен соңынан ерте алатын адам." }
 ];
-let aI = 0, aScore = 0, aSlots = [], aDone = false, aHintUsed = false;
+let aI = 0, aScore = 0, aSlots = [], aDone = false, aHintUsed = false, aWait = false;
 const $ = id => document.getElementById(id);
 $("aTotal").textContent = words.length;
 
@@ -349,7 +350,7 @@ $("aHint").onclick = () => {
     const btn = [...$("aLetters").children].find(b => !b.classList.contains("used") && b.textContent === w[i]);
     if (!btn) {
       // керек әріп басқа ұяшықта тұр – оны босатамыз
-      const j = aSlots.findIndex((b, k) => b && k !== i && b.textContent === w[i]);
+      const j = aSlots.findIndex((b, k) => b && k > i && b.textContent === w[i]);
       aRemove(j);
     }
     const free = [...$("aLetters").children].find(b => !b.classList.contains("used") && b.textContent === w[i]);
@@ -360,7 +361,8 @@ $("aHint").onclick = () => {
 };
 
 $("aNext").onclick = () => {
-  if (!aDone) { $("aMsg").textContent = "Жауабы: " + words[aI].w; $("aMsg").className = "msg bad"; aDone = true; setTimeout(aGo, 1200); return; }
+  if (aWait) return;
+  if (!aDone) { $("aMsg").textContent = "Жауабы: " + words[aI].w; $("aMsg").className = "msg bad"; aDone = true; aWait = true; setTimeout(() => { aWait = false; aGo(); }, 1200); return; }
   aGo();
 };
 
