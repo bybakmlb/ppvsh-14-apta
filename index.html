@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14-апта · ЖОО менеджменті</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #fff; --ink: #222; --muted: #666;
+    --accent: #1f6f8b; --accent2: #e0a526; --ok: #2e8b57; --bad: #c0392b;
+    --line: #e3ded3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  header { background: var(--accent); color: #fff; padding: 32px 16px 24px; text-align: center; }
+  header .course { opacity: .85; font-size: 15px; }
+  header h1 { margin: 8px 0; font-size: 28px; }
+  header .who { font-size: 14px; opacity: .9; }
+  nav { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; padding: 8px; }
+  nav a { color: var(--accent); text-decoration: none; padding: 6px 14px; border-radius: 20px; font-weight: 600; font-size: 15px; }
+  nav a:hover { background: #e8f2f5; }
+  main { max-width: 900px; margin: 0 auto; padding: 16px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; margin: 20px 0; }
+  h2 { color: var(--accent); margin-top: 0; }
+  h3 { margin-bottom: 6px; }
+  .tag { display: inline-block; background: var(--accent2); color: #fff; font-size: 13px; padding: 2px 10px; border-radius: 10px; margin-bottom: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 12px 0; }
+  .box { background: #f2f8fa; border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 14px; }
+  .box b { display: block; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f2f8fa; }
+  .note { background: #fff7e3; border-radius: 8px; padding: 10px 14px; border-left: 4px solid var(--accent2); }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 14px 0; }
+  .flow span.step { background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 8px; font-weight: 600; }
+  .flow span.arr { color: var(--muted); font-size: 20px; }
+  details { border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; margin: 8px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  ul { padding-left: 22px; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 20px; }
+
+  /* ойындар */
+  .game { background: #f2f8fa; border-radius: 10px; padding: 16px; margin: 14px 0; text-align: center; }
+  .def { font-size: 18px; margin: 10px 0 16px; min-height: 54px; }
+  .slots, .letters { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px 0; }
+  .slot, .letter { width: 40px; height: 46px; border-radius: 8px; font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; user-select: none; }
+  .slot { border: 2px dashed #9bb9c4; background: #fff; cursor: pointer; }
+  .slot.filled { border-style: solid; border-color: var(--accent); }
+  .letter { background: var(--accent2); color: #fff; cursor: pointer; border: none; }
+  .letter.used { visibility: hidden; }
+  .slots.win .slot { border-color: var(--ok); background: #e3f5ea; }
+  .slots.lose .slot { border-color: var(--bad); background: #fbe7e5; }
+  button.btn { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 9px 16px; font-size: 15px; margin: 4px; cursor: pointer; }
+  button.btn.light { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+  .score { font-weight: 700; color: var(--accent); }
+  .msg { min-height: 26px; font-weight: 600; margin-top: 8px; }
+  .msg.ok { color: var(--ok); } .msg.bad { color: var(--bad); }
+  .choice { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .choice button { min-width: 200px; }
+  @media (max-width: 500px) {
+    header h1 { font-size: 22px; }
+    section { padding: 16px; }
+    .slot, .letter { width: 32px; height: 40px; font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="course">Жоғары мектеп педагогикасы және психологиясы · 14-апта</div>
+  <h1>ЖОО менеджментінің психологиялық-педагогикалық негіздері</h1>
+  <div class="who">Орындаған: магистрант Камалбай Бибарыс · М.Х. Дулати атындағы Тараз университеті, 2026</div>
+</header>
+
+<nav>
+  <a href="#lecture">Лекция 14</a>
+  <a href="#practice">Практикалық сабақ 27-28</a>
+  <a href="#game">Ойын</a>
+  <a href="#books">Әдебиет</a>
+</nav>
+
+<main>
+
+<!-- ================= ЛЕКЦИЯ ================= -->
+<section id="lecture">
+  <span class="tag">Лекция 14</span>
+  <h2>ЖОО менеджментінің психологиялық-педагогикалық негіздері</h2>
+  <p><b>Жоспар:</b> 1) ЖОО ішіндегі менеджмент; 2) ЖОО-ны басқару әдістері.</p>
+
+  <h3>1. ЖОО ішіндегі менеджмент</h3>
+  <p><b>Менеджмент</b> – адамдардың бірлескен жұмысын ортақ мақсатқа бағыттау. Университетте бұл оқу, ғылым және тәрбие жұмысын бір жүйеге келтіру деген сөз.</p>
+  <p>ЖОО-ны басқару зауытты басқарудан өзгеше. Мұнда басты «өнім» – білімді маман, ал негізгі байлық – адамдар: оқытушылар мен студенттер. Сондықтан университет басшысына экономика ғана емес, педагогика мен психологияны білу де керек.</p>
+
+  <p><b>Басқарудың негізгі функциялары:</b></p>
+  <div class="grid">
+    <div class="box"><b>Жоспарлау</b>Мақсат қою. Мысалы: 5 жылдық даму стратегиясы.</div>
+    <div class="box"><b>Ұйымдастыру</b>Кім не істейтінін бөлу. Мысалы: кафедраға оқу жүктемесін бөлу.</div>
+    <div class="box"><b>Ынталандыру</b>Адамдарды жұмысқа қызықтыру. Мысалы: үздік оқытушыға сыйақы.</div>
+    <div class="box"><b>Бақылау</b>Нәтижені жоспармен салыстыру. Мысалы: сессия қорытындысын талдау.</div>
+    <div class="box"><b>Үйлестіру</b>Бөлімдердің бірге, қайшылықсыз жұмыс істеуі.</div>
+  </div>
+
+  <p><b>ЖОО-дағы басқару деңгейлері:</b></p>
+  <table>
+    <tr><th>Деңгей</th><th>Кім басқарады</th><th>Не шешеді</th></tr>
+    <tr><td>Стратегиялық</td><td>Директорлар кеңесі, Басқарма, ректор, Ғылыми кеңес</td><td>Даму стратегиясы, бюджет, жаңа білім беру бағдарламалары</td></tr>
+    <tr><td>Тактикалық</td><td>Проректорлар, жоғары мектеп (факультет) деканы</td><td>Оқу процесі, сабақ кестесі, білім сапасы</td></tr>
+    <tr><td>Операциялық</td><td>Кафедра меңгерушісі, оқытушылар</td><td>Нақты сабақтар, силлабус, студенттермен күнделікті жұмыс</td></tr>
+  </table>
+
+  <div class="note">
+    <b>Психологиялық жағы.</b> Басқаруда тек бұйрық пен ереже жеткіліксіз. Басшының беделі, ұжымдағы жылы ахуал, оқытушылардың кәсіби күйзелісі («эмоционалды жану»), жанжалдарды дұрыс шешу – мұның бәрі жұмыс нәтижесіне тікелей әсер етеді.
+  </div>
+
+  <h3>2. ЖОО-ны басқару әдістері</h3>
+  <table>
+    <tr><th>Әдіс</th><th>Неге сүйенеді</th><th>Мысал</th></tr>
+    <tr><td><b>Ұйымдастырушылық-әкімшілік</b></td><td>Бұйрық, ереже, лауазымдық нұсқаулық</td><td>Ректордың сессия кестесі туралы бұйрығы</td></tr>
+    <tr><td><b>Экономикалық</b></td><td>Жалақы, сыйақы, грант, KPI (тиімділік көрсеткіштері)</td><td>Мақала жариялағаны үшін үстеме ақы</td></tr>
+    <tr><td><b>Әлеуметтік-психологиялық</b></td><td>Мотивация, мадақтау, қолдау, ұжымдық шешім</td><td>«Үздік оқытушы» байқауы, тимбилдинг</td></tr>
+  </table>
+
+  <p><b>Басқару стильдері (К. Левин бойынша):</b></p>
+  <div class="grid">
+    <div class="box"><b>Авторитарлық</b>Басшы өзі шешеді, өзгелер орындайды. Шұғыл жағдайда тиімді, бірақ ұжымның белсенділігін төмендетеді.</div>
+    <div class="box"><b>Демократиялық</b>Шешім бірге талқыланады. Университет үшін ең қолайлы стиль саналады.</div>
+    <div class="box"><b>Либералдық</b>Басшы араласпайды. Тәжірибелі ғалымдар тобында жарайды, жаңа ұжымда бей-берекетсіздікке әкеледі.</div>
+  </div>
+
+  <p><b>Сапа менеджменті.</b> Қазіргі ЖОО жұмысын үнемі жақсартып отыру үшін Деминг циклін (PDCA) қолданады:</p>
+  <div class="flow">
+    <span class="step">Жоспарла</span><span class="arr">→</span>
+    <span class="step">Орында</span><span class="arr">→</span>
+    <span class="step">Тексер</span><span class="arr">→</span>
+    <span class="step">Түзет</span><span class="arr">↺</span>
+  </div>
+  <p>Сапаны сырттан <b>аккредитация</b> тексереді: тәуелсіз агенттік ЖОО мен оның бағдарламалары талапқа сай ма, соны анықтайды.</p>
+</section>
+
+<!-- ================= ПРАКТИКА ================= -->
+<section id="practice">
+  <span class="tag">Практикалық сабақ 27-28</span>
+  <h2>ЖОО өзін-өзі басқаратын педагогикалық жүйе және басқару объектісі ретінде</h2>
+
+  <h3>ЖОО – педагогикалық жүйе</h3>
+  <p>Жүйе дегеніміз – бір-бірімен байланысты бөліктердің жиынтығы. Бір бөлігі өзгерсе, қалғандары да өзгереді. ЖОО-ның негізгі бөліктері:</p>
+  <div class="flow">
+    <span class="step">Мақсат</span><span class="arr">→</span>
+    <span class="step">Субъектілер</span><span class="arr">→</span>
+    <span class="step">Мазмұн</span><span class="arr">→</span>
+    <span class="step">Әдістер</span><span class="arr">→</span>
+    <span class="step">Нәтиже</span>
+  </div>
+  <ul>
+    <li><b>Мақсат</b> – білікті маман даярлау;</li>
+    <li><b>Субъектілер</b> – оқытушылар, студенттер, әкімшілік;</li>
+    <li><b>Мазмұн</b> – білім беру бағдарламалары, пәндер;</li>
+    <li><b>Әдістер</b> – оқыту әдістері мен технологиялары;</li>
+    <li><b>Нәтиже</b> – түлектің құзыреттері, оның жұмысқа орналасуы.</li>
+  </ul>
+
+  <h3>Өзін-өзі басқаратын жүйе ретінде</h3>
+  <p>ЖОО көп мәселені өзі шешеді. ҚР-да 2018 жылдан бастап университеттердің академиялық және басқарушылық дербестігі кеңейтілді. Өзін-өзі басқарудың белгілері:</p>
+  <ul>
+    <li>ЖОО өз білім беру бағдарламаларын өзі жасайды;</li>
+    <li>Ғылыми кеңес маңызды шешімдерді алқалы түрде қабылдайды;</li>
+    <li>студенттік өзін-өзі басқару жұмыс істейді (студенттік кеңес, парламент);</li>
+    <li>студенттер элективті пәндерді өздері таңдайды;</li>
+    <li>кері байланыс бар: мысалы, Platonus жүйесіндегі «Пәнді білім алушылардың бағалауы» сауалнамасы.</li>
+  </ul>
+
+  <h3>Басқару объектісі ретінде</h3>
+  <p>Сонымен бірге ЖОО сырттан да басқарылады:</p>
+  <ul>
+    <li><b>Мемлекет</b> (ҚР Ғылым және жоғары білім министрлігі) – лицензия береді, стандарт бекітеді, мемлекеттік грант бөледі;</li>
+    <li><b>Аккредитациялық агенттіктер</b> – сапаны тексереді;</li>
+    <li><b>Жұмыс берушілер мен қоғам</b> – түлекке талап қояды.</li>
+  </ul>
+
+  <table>
+    <tr><th>Өзін-өзі басқару</th><th>Сырттан басқару</th></tr>
+    <tr><td>Бағдарлама мазмұнын таңдау</td><td>Мемлекеттік стандарт талаптары</td></tr>
+    <tr><td>Ішкі ережелер, Ғылыми кеңес шешімдері</td><td>Лицензиялау және аккредитация</td></tr>
+    <tr><td>Студенттік кеңес, кері байланыс</td><td>Мемлекеттік тапсырыс, гранттар</td></tr>
+  </table>
+
+  <h3>Талқылауға арналған сұрақтар</h3>
+  <details>
+    <summary>1. Неліктен ЖОО-ны өзін-өзі басқаратын жүйе деп атаймыз?</summary>
+    <p>Себебі ол өз мақсатын, бағдарламасын, ішкі тәртібін өзі анықтайды және кері байланыс арқылы өз жұмысын өзі түзетеді. Бірақ толық тәуелсіз емес – мемлекет пен қоғамның талаптары аясында жұмыс істейді.</p>
+  </details>
+  <details>
+    <summary>2. Студенттік өзін-өзі басқару ЖОО-ға не береді?</summary>
+    <p>Студенттер жауапкершілікке, көшбасшылыққа үйренеді. Әкімшілік студенттердің нақты пікірін біледі. Шешімдер студенттерге түсінікті әрі әділ болады.</p>
+  </details>
+  <details>
+    <summary>3. Кейс: кафедрада оқу жүктемесін бөлу кезінде оқытушылар арасында келіспеушілік туды. Кафедра меңгерушісі не істеуі керек?</summary>
+    <p>Демократиялық стильді қолданған дұрыс: жүктемені бөлудің ашық критерийлерін (тәжірибе, біліктілік, ғылыми жұмыс) бірге талқылау, әр оқытушының пікірін тыңдау, шешімді кафедра отырысында хаттамамен бекіту. Бұйрықпен ғана шешсе, ұжымдағы ахуал бұзылуы мүмкін.</p>
+  </details>
+
+  <div class="note"><b>Қорытынды.</b> ЖОО – бір мезгілде өзін-өзі басқаратын жүйе де, сырттан басқарылатын объект те. Жақсы басқару осы екеуінің тепе-теңдігін сақтайды және адамдарға – оқытушы мен студентке – сүйенеді.</div>
+</section>
+
+<!-- ================= ОЙЫН ================= -->
+<section id="game">
+  <span class="tag">Ойын</span>
+  <h2>Өзіңді тексер!</h2>
+
+  <h3>1-ойын. Терминді құрастыр</h3>
+  <p>Анықтаманы оқы да, әріптерді басып, сөзді жина. Қате әріпті алу үшін жоғарғы ұяшықты бас.</p>
+  <div class="game">
+    <div>Сұрақ <span id="aNum">1</span> / <span id="aTotal"></span> · Ұпай: <span class="score" id="aScore">0</span></div>
+    <div class="def" id="aDef"></div>
+    <div class="slots" id="aSlots"></div>
+    <div class="letters" id="aLetters"></div>
+    <div>
+      <button class="btn light" id="aHint">Кеңес (бір әріп)</button>
+      <button class="btn light" id="aClear">Тазалау</button>
+      <button class="btn" id="aNext">Келесі →</button>
+    </div>
+    <div class="msg" id="aMsg"></div>
+  </div>
+
+  <h3>2-ойын. Бұл қай басқару әдісі?</h3>
+  <p>Мысалды оқы да, дұрыс әдісті таңда.</p>
+  <div class="game">
+    <div>Сұрақ <span id="bNum">1</span> / <span id="bTotal"></span> · Ұпай: <span class="score" id="bScore">0</span></div>
+    <div class="def" id="bText"></div>
+    <div class="choice">
+      <button class="btn" data-m="0">Ұйымдастырушылық-әкімшілік</button>
+      <button class="btn" data-m="1">Экономикалық</button>
+      <button class="btn" data-m="2">Әлеуметтік-психологиялық</button>
+    </div>
+    <div class="msg" id="bMsg"></div>
+  </div>
+</section>
+
+<!-- ================= ӘДЕБИЕТ ================= -->
+<section id="books">
+  <h2>Әдебиет (силлабус бойынша)</h2>
+  <ol>
+    <li>Бузаубакова К.Д. Жоғары мектеп педагогикасы: оқу құралы. – Тараз: Dulaty university, 2022. – 276 б.</li>
+    <li>Быкова О.П. Педагогика высшей школы: коммуникативно-деятельностный подход. – М.: Ай Пи Ар Медиа, 2022. – 143 с.</li>
+    <li>Шалғынбаева Қ.Қ. және т.б. Жоғары мектеп педагогикасы: оқу құралы. – Алматы: ССК, 2017. – 272 б.</li>
+    <li>Хайруллин Г.Т. Психология управления: уч. пособие. – Алматы, 2020. – 352 с.</li>
+    <li>Журавлев А.Л. Психология управления совместной деятельностью. – М.: Институт психологии РАН, 2019. – 248 с.</li>
+    <li>Молдашев К. Руководство для менеджеров высшего образования по разработке стратегии. – Алматы, 2024. – 112 с.</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>«Жоғары мектеп педагогикасы және психологиясы» (ППВ-4) · 14-апта · Камалбай Бибарыс, 2026</footer>
+
+<script>
+// ---------- 1-ойын: терминді құрастыр ----------
+const words = [
+  { w: "МЕНЕДЖМЕНТ", d: "Адамдардың бірлескен жұмысын ортақ мақсатқа бағыттау, басқару." },
+  { w: "ЖОСПАРЛАУ", d: "Басқарудың бірінші функциясы: мақсат қойып, оған жету жолын белгілеу." },
+  { w: "БАҚЫЛАУ", d: "Нәтижені жоспармен салыстырып, қатені анықтау функциясы." },
+  { w: "ЫНТАЛАНДЫРУ", d: "Оқытушылар мен студенттерді жұмысқа, оқуға қызықтыру (мотивация)." },
+  { w: "РЕКТОР", d: "Университеттің бірінші басшысы." },
+  { w: "ДЕКАН", d: "Факультетті (жоғары мектепті) басқаратын адам." },
+  { w: "КАФЕДРА", d: "Оқу және ғылыми жұмыс жүргізетін ЖОО-ның негізгі бөлімшесі." },
+  { w: "АККРЕДИТАЦИЯ", d: "ЖОО немесе бағдарлама сапасын тәуелсіз агенттіктің ресми тануы." },
+  { w: "ДЕРБЕСТІК", d: "ЖОО-ның өз мәселесін өзі шешу құқығы (автономия)." },
+  { w: "КӨШБАСШЫ", d: "Ұжымды бұйрықпен емес, беделімен соңынан ерте алатын адам." }
+];
+let aI = 0, aScore = 0, aSlots = [], aDone = false, aHintUsed = false;
+const $ = id => document.getElementById(id);
+$("aTotal").textContent = words.length;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+function aLoad() {
+  const item = words[aI];
+  aDone = false; aHintUsed = false;
+  $("aNum").textContent = aI + 1;
+  $("aDef").textContent = item.d;
+  $("aMsg").textContent = ""; $("aMsg").className = "msg";
+  $("aSlots").className = "slots";
+  $("aSlots").innerHTML = ""; $("aLetters").innerHTML = "";
+  aSlots = new Array(item.w.length).fill(null);
+  let letters = shuffle(item.w.split(""));
+  if (letters.join("") === item.w) letters = letters.reverse();
+  item.w.split("").forEach((_, i) => {
+    const s = document.createElement("div");
+    s.className = "slot"; s.onclick = () => aRemove(i);
+    $("aSlots").appendChild(s);
+  });
+  letters.forEach(ch => {
+    const b = document.createElement("button");
+    b.className = "letter"; b.textContent = ch;
+    b.onclick = () => aPut(b);
+    $("aLetters").appendChild(b);
+  });
+}
+
+function aRender() {
+  [...$("aSlots").children].forEach((s, i) => {
+    s.textContent = aSlots[i] ? aSlots[i].textContent : "";
+    s.classList.toggle("filled", !!aSlots[i]);
+  });
+}
+
+function aPut(btn) {
+  if (aDone || btn.classList.contains("used")) return;
+  const i = aSlots.indexOf(null);
+  if (i < 0) return;
+  aSlots[i] = btn; btn.classList.add("used");
+  aRender(); aCheck();
+}
+
+function aRemove(i) {
+  if (aDone || !aSlots[i]) return;
+  aSlots[i].classList.remove("used"); aSlots[i] = null;
+  $("aSlots").className = "slots"; $("aMsg").textContent = "";
+  aRender();
+}
+
+function aCheck() {
+  if (aSlots.includes(null)) return;
+  const guess = aSlots.map(b => b.textContent).join("");
+  if (guess === words[aI].w) {
+    aDone = true;
+    const pts = aHintUsed ? 1 : 2;
+    aScore += pts; $("aScore").textContent = aScore;
+    $("aSlots").className = "slots win";
+    $("aMsg").textContent = "Дұрыс! +" + pts + " ұпай"; $("aMsg").className = "msg ok";
+  } else {
+    $("aSlots").className = "slots lose";
+    $("aMsg").textContent = "Қате, тағы байқап көр."; $("aMsg").className = "msg bad";
+  }
+}
+
+$("aClear").onclick = () => { aSlots.forEach((_, i) => aRemove(i)); };
+
+$("aHint").onclick = () => {
+  if (aDone) return;
+  const w = words[aI].w;
+  // бірінші дұрыс емес ұяшықты тауып, дұрыс әріпті қоямыз
+  for (let i = 0; i < w.length; i++) {
+    if (aSlots[i] && aSlots[i].textContent === w[i]) continue;
+    if (aSlots[i]) aRemove(i);
+    const btn = [...$("aLetters").children].find(b => !b.classList.contains("used") && b.textContent === w[i]);
+    if (!btn) {
+      // керек әріп басқа ұяшықта тұр – оны босатамыз
+      const j = aSlots.findIndex((b, k) => b && k !== i && b.textContent === w[i]);
+      aRemove(j);
+    }
+    const free = [...$("aLetters").children].find(b => !b.classList.contains("used") && b.textContent === w[i]);
+    aSlots[i] = free; free.classList.add("used");
+    aHintUsed = true; aRender(); aCheck();
+    return;
+  }
+};
+
+$("aNext").onclick = () => {
+  if (!aDone) { $("aMsg").textContent = "Жауабы: " + words[aI].w; $("aMsg").className = "msg bad"; aDone = true; setTimeout(aGo, 1200); return; }
+  aGo();
+};
+
+function aGo() {
+  aI++;
+  if (aI >= words.length) {
+    $("aDef").textContent = "Ойын бітті! Сенің ұпайың: " + aScore + " / " + (words.length * 2);
+    $("aSlots").innerHTML = ""; $("aLetters").innerHTML = "";
+    $("aMsg").textContent = ""; $("aNext").textContent = "Қайта бастау";
+    $("aNext").onclick = () => location.reload();
+    return;
+  }
+  aLoad();
+}
+aLoad();
+
+// ---------- 2-ойын: қай әдіс? ----------
+const cases = [
+  { t: "Ректор сессия кестесі туралы бұйрық шығарды.", m: 0 },
+  { t: "Scopus журналында мақала жариялаған оқытушыға үстеме ақы төленді.", m: 1 },
+  { t: "Кафедра меңгерушісі ұжымды бірге демалуға, тимбилдингке шақырды.", m: 2 },
+  { t: "Әр оқытушы лауазымдық нұсқаулықпен танысып, қол қойды.", m: 0 },
+  { t: "Үздік студенттерге жоғарылатылған шәкіртақы тағайындалды.", m: 1 },
+  { t: "Жыл қорытындысында «Үздік оқытушы» атағы салтанатты түрде берілді.", m: 2 },
+  { t: "Университетте студенттердің жатақханада тұру ережесі бекітілді.", m: 0 },
+  { t: "Кафедраға жоспарды орындағаны үшін KPI бойынша бонус берілді.", m: 1 },
+  { t: "Жаңа оқытушыға тәжірибелі тәлімгер бекітіліп, оған қолдау көрсетілді.", m: 2 }
+];
+const order = shuffle(cases);
+let bI = 0, bScore = 0, bLock = false;
+const names = ["Ұйымдастырушылық-әкімшілік", "Экономикалық", "Әлеуметтік-психологиялық"];
+$("bTotal").textContent = order.length;
+
+function bLoad() {
+  bLock = false;
+  $("bNum").textContent = bI + 1;
+  $("bText").textContent = order[bI].t;
+  $("bMsg").textContent = ""; $("bMsg").className = "msg";
+}
+
+document.querySelectorAll(".choice button").forEach(btn => {
+  btn.onclick = () => {
+    if (bLock || bI >= order.length) return;
+    bLock = true;
+    const right = order[bI].m;
+    if (+btn.dataset.m === right) {
+      bScore++; $("bScore").textContent = bScore;
+      $("bMsg").textContent = "Дұрыс!"; $("bMsg").className = "msg ok";
+    } else {
+      $("bMsg").textContent = "Қате. Дұрысы: " + names[right]; $("bMsg").className = "msg bad";
+    }
+    setTimeout(() => {
+      bI++;
+      if (bI >= order.length) {
+        $("bText").textContent = "Ойын бітті! Нәтиже: " + bScore + " / " + order.length;
+        $("bMsg").textContent = bScore === order.length ? "Керемет, бәрі дұрыс!" : "Лекцияны тағы бір қарап шық :)";
+        $("bMsg").className = "msg ok";
+      } else bLoad();
+    }, 1300);
+  };
+});
+bLoad();
+</script>
+</body>
+</html>
